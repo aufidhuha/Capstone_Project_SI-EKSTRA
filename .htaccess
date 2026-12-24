@@ -1,0 +1,22 @@
+# ==========================================================================
+#  SI-EKSTRA (CodeIgniter 4) - .htaccess di folder induk proyek
+#  Tujuan: proyek bisa dibuka lewat http://localhost/NAMA_FOLDER/ tanpa menulis
+#  "/public", dan folder internal (app, system, vendor, writable, sql) tertutup.
+#  Cara paling aman untuk server online: arahkan DocumentRoot langsung ke folder "public".
+# ==========================================================================
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # folder internal tidak boleh dibuka lewat browser
+    RewriteRule ^(app|system|vendor|writable|sql|tests)(/|$) - [F,L]
+    # file tersembunyi (.env, .git, ...) kecuali .well-known
+    RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+    RewriteRule ^(composer\.(json|lock)|spark|builds|preload\.php|phpunit\.dist\.xml|env|README\.md|CATATAN_KONVERSI\.md|LICENSE)$ - [F,L]
+
+    # selebihnya diarahkan ke folder public
+    RewriteRule ^$ public/ [L]
+    RewriteCond %{REQUEST_URI} !(^|/)public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

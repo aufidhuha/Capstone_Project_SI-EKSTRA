@@ -1,0 +1,17 @@
+# ==========================================================================
+#  .htaccess untuk folder  public/img/   (versi ramah hosting gratis)
+#  Fungsi: mencegah file skrip dijalankan dari folder gambar.
+#  Tidak memakai RemoveHandler / RemoveType / ExecCGI / php_flag,
+#  karena perintah itu sering ditolak hosting gratis dan memicu error 500.
+# ==========================================================================
+
+# Blokir akses ke file skrip (kalau ada file berbahaya yang berhasil terunggah)
+<FilesMatch "(?i)\.(php|phtml|php3|php4|php5|php7|php8|phar|pl|py|cgi|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
