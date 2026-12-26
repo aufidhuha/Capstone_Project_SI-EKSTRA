@@ -197,7 +197,7 @@
                     <div class="adm-search mb-3" style="max-width:none">
                         <i class="bi bi-search"></i>
                         <input type="text" id="cariPembina" class="form-control" autocomplete="off"
-                            placeholder="Cari NIP atau nama pembina...">
+                            placeholder="Cari nomor identitas atau nama pembina...">
                         <button type="button" class="adm-clear" id="hapusCariPembina" aria-label="Hapus pencarian"><i class="bi bi-x-lg"></i></button>
                     </div>
                     <div id="pembinaContainer" class="adm-modal-list">

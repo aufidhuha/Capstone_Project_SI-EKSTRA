@@ -12,17 +12,14 @@ class DataPembina extends BaseController
 
         $role = session()->get('role');
 
-
-
-
-        $pesanNipSama = "Peringatan: NIP Pembina sudah terdaftar, silakan gunakan data NIP lain.";
+        $pesanNipSama = "Peringatan: Nomor identitas sudah terdaftar, silakan gunakan nomor lain.";
 
         if ($this->request->getPost('simpan') !== null) {
 
             $nip = trim($this->request->getPost('nip_pembina') ?? '');
             $nama = trim($this->request->getPost('nama_pembina') ?? '');
             if ($nip === '' || $nama === '') {
-                notifHalaman('warning', 'Data Belum Lengkap', 'NIP dan nama pembina wajib diisi.', '__kembali');
+                notifHalaman('warning', 'Data Belum Lengkap', 'Nomor identitas dan nama pembina wajib diisi.', '__kembali');
             }
 
             $this->jalankanQuery(
@@ -41,9 +38,10 @@ class DataPembina extends BaseController
             $nip = trim($this->request->getPost('nip_pembina') ?? '');
             $nama = trim($this->request->getPost('nama_pembina') ?? '');
             if ($nip === '' || $nama === '') {
-                notifHalaman('warning', 'Data Belum Lengkap', 'NIP dan nama pembina wajib diisi.', '__kembali');
+                notifHalaman('warning', 'Data Belum Lengkap', 'Nomor identitas dan nama pembina wajib diisi.', '__kembali');
             }
 
+            // Hanya nama yang diubah, nomor identitas tetap
             $this->jalankanQuery(
                 $db,
                 "UPDATE pembina SET nama_pembina = ? WHERE nip = ?",

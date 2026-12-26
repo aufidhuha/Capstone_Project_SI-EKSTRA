@@ -27,7 +27,8 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
         }
     </style>
-    <link href="<?= base_url('assets/css/theme.css') ?>?v=<?= (int) @filemtime(FCPATH . 'assets/css/theme.css'); ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/theme.css') ?>?v=<?= (int) @filemtime(FCPATH . 'assets/css/theme.css'); ?>"
+        rel="stylesheet">
 </head>
 
 <body>
@@ -50,7 +51,8 @@
                     <div>
                         <div class="hero-eyebrow"><i class="bi bi-person-badge"></i> Data Master</div>
                         <h3 class="mb-1">Data Pembina</h3>
-                        <p class="mb-0 opacity-75">Kelola data pembina yang nantinya dikaitkan dengan ekstrakurikuler.</p>
+                        <p class="mb-0 opacity-75">Kelola data pembina yang nantinya dikaitkan dengan ekstrakurikuler.
+                        </p>
                     </div>
                     <div class="adm-chip"><i class="bi bi-people"></i> <?= (int) $totalSemua; ?> pembina</div>
                 </div>
@@ -61,23 +63,26 @@
                     <section class="adm-card" id="panelForm">
                         <div class="adm-card__head">
                             <h4 class="adm-card__title"><i class="bi bi-pencil-square"></i> Form Pembina</h4>
-                            <span id="modeForm" class="adm-mode"><span class="dot"></span><span class="adm-mode__teks">Menambah data baru</span></span>
+                            <span id="modeForm" class="adm-mode"><span class="dot"></span><span
+                                    class="adm-mode__teks">Menambah data baru</span></span>
                         </div>
                         <div class="adm-card__body">
                             <form method="post" id="formPembina" class="adm-form" autocomplete="off">
 
                                 <div class="row g-3">
                                     <div class="col-12 col-md-4">
-                                        <label class="form-label" for="nip_pembina">NIP Pembina</label>
+                                        <label class="form-label" for="nip_pembina">NIP / Nomor Identitas</label>
                                         <input type="text" id="nip_pembina" name="nip_pembina" class="form-control"
-                                            placeholder="Masukkan NIP" required>
-                                        <div class="form-text" id="infoNip">NIP tidak dapat diubah setelah disimpan.</div>
+                                            placeholder="NIP, NIK, atau lainnya" maxlength="32" required>
+                                        <div class="form-text" id="infoNip">Utamakan NIP, jika tidak punya isi NIK atau
+                                            identitas lain. Nomor tidak dapat diubah setelah disimpan.</div>
                                     </div>
                                     <div class="col-12 col-md-8">
                                         <label class="form-label" for="nama_pembina">Nama Pembina</label>
                                         <input type="text" id="nama_pembina" name="nama_pembina" class="form-control"
-                                            placeholder="Nama lengkap beserta gelar" required>
-                                        <div class="form-text">Untuk mengubah atau menghapus, klik salah satu baris pada tabel di bawah.</div>
+                                            placeholder="Nama lengkap beserta gelar" maxlength="64" required>
+                                        <div class="form-text">Untuk mengubah atau menghapus, klik salah satu baris pada
+                                            tabel di bawah.</div>
                                     </div>
                                 </div>
 
@@ -111,20 +116,23 @@
                                 <form method="get" id="formCari" class="adm-search" role="search">
                                     <i class="bi bi-search"></i>
                                     <input type="text" name="cari" class="form-control" autocomplete="off"
-                                        placeholder="Cari NIP atau nama pembina..." value="<?= esc($cari); ?>"
-                                        aria-label="Cari pembina">
-                                    <button type="button" class="adm-clear" aria-label="Hapus pencarian"><i class="bi bi-x-lg"></i></button>
+                                        placeholder="Cari nomor identitas atau nama pembina..."
+                                        value="<?= esc($cari); ?>" aria-label="Cari pembina">
+                                    <button type="button" class="adm-clear" aria-label="Hapus pencarian"><i
+                                            class="bi bi-x-lg"></i></button>
                                 </form>
-                                <span class="adm-chip"><i class="bi bi-list-ul"></i> <?= (int) $totalData; ?> data<?= $cari !== '' ? ' ditemukan' : ''; ?></span>
+                                <span class="adm-chip"><i class="bi bi-list-ul"></i> <?= (int) $totalData; ?>
+                                    data<?= $cari !== '' ? ' ditemukan' : ''; ?></span>
                             </div>
 
-                            <div class="adm-table-wrap<?= $totalHalaman > 1 ? ' is-paged' : ''; ?>" style="--adm-baris: 58px">
+                            <div class="adm-table-wrap<?= $totalHalaman > 1 ? ' is-paged' : ''; ?>"
+                                style="--adm-baris: 58px">
                                 <div class="table-responsive">
                                     <table class="table table-hover align-middle adm-table table-stack">
                                         <thead class="table-primary">
                                             <tr>
                                                 <th class="col-no">No</th>
-                                                <th>NIP Pembina</th>
+                                                <th>No. Identitas</th>
                                                 <th>Nama Pembina</th>
                                                 <th>Membina</th>
                                                 <th class="col-aksi">Aksi</th>
@@ -141,9 +149,11 @@
                                             <?php } ?>
                                             <?php foreach ($baris as $i => $d) { ?>
                                                 <tr class="adm-row" tabindex="0" aria-selected="false"
-                                                    data-id="<?= esc($d['nip']); ?>" data-nama="<?= esc($d['nama_pembina']); ?>">
+                                                    data-id="<?= esc($d['nip']); ?>"
+                                                    data-nama="<?= esc($d['nama_pembina']); ?>">
                                                     <td class="col-no" data-label="No"><?= $mulai + $i + 1; ?></td>
-                                                    <td data-label="NIP"><span class="adm-kode"><?= esc($d['nip']); ?></span></td>
+                                                    <td data-label="Identitas"><span
+                                                            class="adm-kode"><?= esc($d['nip']); ?></span></td>
                                                     <td data-label="Nama Pembina"><?= esc($d['nama_pembina']); ?></td>
                                                     <td data-label="Membina">
                                                         <?php if (!empty($d['daftar_ekstra'])) { ?>
@@ -157,7 +167,8 @@
                                                         <?php } ?>
                                                     </td>
                                                     <td class="col-aksi">
-                                                        <button type="button" class="btn btn-outline-primary btn-sm btn-ubah">
+                                                        <button type="button"
+                                                            class="btn btn-outline-primary btn-sm btn-ubah">
                                                             <i class="bi bi-pencil-square"></i> Ubah
                                                         </button>
                                                     </td>
@@ -172,7 +183,8 @@
                             <div class="adm-foot">
                                 <div class="adm-foot__info"><?= esc($infoData); ?></div>
                                 <?php if ($totalHalaman > 1) {
-                                    renderPagination($halaman, $totalHalaman, function ($h) { return buatUrlHalaman(['halaman' => $h]); }, '', 'm-0');
+                                    renderPagination($halaman, $totalHalaman, function ($h) {
+                                        return buatUrlHalaman(['halaman' => $h]); }, '', 'm-0');
                                 } ?>
                             </div>
 
@@ -210,7 +222,7 @@
                 onPilih: function (ds) {
                     inNip.value = ds.id;
                     inNama.value = ds.nama;
-                    inNip.setAttribute('readonly', 'readonly'); // NIP adalah kunci data, tidak boleh diganti
+                    inNip.setAttribute('readonly', 'readonly'); // nomor identitas dikunci
                     mode.ubah(ds.nama);
                     AdminData.keForm(document.getElementById('panelForm'));
                     inNama.focus({ preventScroll: true });

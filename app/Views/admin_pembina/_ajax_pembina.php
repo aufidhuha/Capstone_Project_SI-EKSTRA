@@ -2,7 +2,7 @@
         <table class="table table-hover align-middle mb-0">
             <thead class="table-primary">
                 <tr>
-                    <th>NIP</th>
+                    <th>No. Identitas</th>
                     <th>Nama Pembina</th>
                     <th class="text-end">Aksi</th>
                 </tr>
